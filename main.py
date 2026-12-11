@@ -1,19 +1,14 @@
 import os
-from bisect import bisect_left
-name = os.listdir('/input')[0]
-nums = list(map(int, open('/input/' + name).read().split()))
-t, p = nums[0], 1
-out = []
-for _ in range(t):
-    n = nums[p]
-    p += 1
-    tails = []
-    for x in nums[p:p + n]:
-        j = bisect_left(tails, x)
-        if j == len(tails):
-            tails.append(x)
-        else:
-            tails[j] = x
-    p += n
-    out.append(str(len(tails)))
-open('/output/' + name, 'w').write('\n'.join(out))
+from bisect import*
+a=os.listdir('/input')[0]
+b=[*map(int,open('/input/'+a).read().split())]
+p=1
+r=[]
+for _ in range(b[0]):
+ n=b[p];p+=1;d=[]
+ for x in b[p:p+n]:
+  j=bisect_left(d,x)
+  if j<len(d):d[j]=x
+  else:d.append(x)
+ p+=n;r+=str(len(d)),
+open('/output/'+a[:-2]+'out','w').write('\n'.join(r))
